@@ -1,0 +1,13 @@
+{
+  "name": "glass-docs-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liquid-glass developer-docs overview page: a design study with a fictional brand.",
+  "license": "MIT",
+  "scripts": {
+    "build": "rm -rf docs && mkdir -p docs && cp index.html public/* docs/ && esbuild src/main.jsx --bundle --minify --jsx=automatic --format=esm --outfile=docs/app.js --loader:.js=jsx && touch docs/.nojekyll",
+    "dev": "npm run build && npx --yes serve docs -l 5173"
+  },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
